@@ -45,7 +45,7 @@
     slides.forEach(function (slide, i) {
       var b = document.createElement("button");
       b.type = "button";
-      b.setAttribute("aria-label", "Show testimonial " + (i + 1) + " of " + slides.length);
+      b.setAttribute("aria-label", "Show " + (box.getAttribute("data-label") || "slide") + " " + (i + 1) + " of " + slides.length);
       b.addEventListener("click", function () { go(i); });
       dots.appendChild(b);
     });
@@ -66,6 +66,15 @@
       if (e.key === "ArrowRight") go(current + 1);
     });
     window.addEventListener("resize", function () { track.scrollLeft = current * track.clientWidth; fit(); });
+    // Optional autoplay (data-autoplay="seconds"); pauses while hovered, focused or touched,
+    // and never runs for people who ask their device to reduce motion.
+    var secs = parseFloat(box.getAttribute("data-autoplay"));
+    if (secs && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var paused = false;
+      ["mouseenter", "focusin", "touchstart"].forEach(function (ev) { box.addEventListener(ev, function () { paused = true; }, { passive: true }); });
+      ["mouseleave", "focusout"].forEach(function (ev) { box.addEventListener(ev, function () { paused = false; }); });
+      setInterval(function () { if (!paused && !document.hidden) go(current + 1); }, secs * 1000);
+    }
     mark();
   });
 })();

@@ -76,9 +76,31 @@ def nav_html(current):
 LAYOUT = Template(open(os.path.join(ROOT, "templates", "base.html"), encoding="utf-8").read())
 
 
-def render(path, title, description, body, *, image="", page_class="", extra_head=""):
+def banner_html(meta, body):
+    """Full-width banner above a page, set by a "banner:" header line.
+
+    banner: lessons-keys  -> photo static/images/lessons-keys-1600.jpg (and -800.jpg)
+    banner: navy          -> plain navy band, no photo
+    The page's first <h1> moves into the banner.
+    """
+    name = meta.get("banner", "")
+    if not name:
+        return "", body, ""
+    m = re.search(r"<h1>(.*?)</h1>\s*", body, re.S)
+    heading = m.group(1) if m else html.escape(meta["title"].split("|")[-1].strip())
+    if m:
+        body = body[:m.start()] + body[m.end():]
+    if name == "navy":
+        return f'<section class="page-banner plain"><h1>{heading}</h1></section>', body, ""
+    alt = html.escape(meta.get("banner_alt", ""), quote=True)
+    img = (f'<img src="/images/{name}-1600.jpg" srcset="/images/{name}-800.jpg 800w, '
+           f'/images/{name}-1600.jpg 1600w" sizes="100vw" alt="{alt}" fetchpriority="high">')
+    return f'<section class="page-banner">{img}<h1>{heading}</h1></section>', body, f"{name}-1600.jpg"
+
+
+def render(path, title, description, body, *, image="", page_class="", extra_head="", banner=""):
     full_title = title if NAME in title else f"{title} | {NAME}"
-    og_image = f"{SITE}/images/{image}" if image else f"{SITE}/images/og-default.jpg"
+    og_image = f"{SITE}/images/{image or 'welcome-1600.jpg'}"
     return LAYOUT.substitute(
         title=html.escape(full_title),
         description=html.escape(description, quote=True),
@@ -86,6 +108,7 @@ def render(path, title, description, body, *, image="", page_class="", extra_hea
         og_image=og_image,
         nav=nav_html(path),
         body=body,
+        banner=banner,
         page_class=page_class,
         extra_head=extra_head,
         year=dt.date.today().year,
@@ -128,9 +151,10 @@ def main():
         if not fn.endswith(".html"):
             continue
         d = read_doc(os.path.join(pages_dir, fn))
-        body = f'<article class="page">{d["body"]}</article>'
-        write(d["path"], render(d["path"], d["title"], d.get("description", ""), body,
-                                page_class=f'page-{fn[:-5]}'))
+        banner, inner, image = banner_html(d, d["body"])
+        body = f'<article class="page">{inner}</article>'
+        write(d["path"], render(d["path"], d["title"], d.get("description", ""), body, image=image,
+                                banner=banner, page_class=f'page-{fn[:-5]}'))
         urls.append(d["path"])
 
     # Blog posts
