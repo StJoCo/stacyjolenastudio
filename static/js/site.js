@@ -1,5 +1,17 @@
 // Mobile menu toggle and dropdown menus. Everything works without this
 // script except opening the menus by tap on small screens.
+// Tell the CSS how tall the header is, so the home slideshow can fill
+// the rest of the screen.
+(function () {
+  var header = document.querySelector(".site-header");
+  if (!header) return;
+  function measure() {
+    document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+  }
+  measure();
+  window.addEventListener("resize", measure);
+})();
+
 (function () {
   var toggle = document.querySelector(".menu-toggle");
   var nav = document.getElementById("site-nav");
