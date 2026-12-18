@@ -250,13 +250,14 @@ a.card p { margin: 0; color: var(--muted); }
 }
 
 /* Home slideshow: full width, one service per slide */
-.page-home main.wrap { padding-top: 0; }
+.page-home main.wrap { padding-top: 0; min-height: 0; }
 .slider.hero-slider { max-width: none; margin: 0 calc(50% - 50vw) 2.5rem; padding: 0; border-radius: 0; background: var(--navy); }
 .hero-slide {
   flex: 0 0 100%; scroll-snap-align: center; position: relative; overflow: hidden;
-  /* Fill the screen below the header, within reason (20rem to 54rem). */
-  height: clamp(20rem, calc(100vh - var(--header-h, 9.5rem)), 54rem);
-  height: clamp(20rem, calc(100svh - var(--header-h, 9.5rem)), 54rem);
+  /* Fill whatever the header, service boxes and footer leave of the
+     screen, so the home page fits in one view (within 18rem to 54rem). */
+  height: clamp(18rem, calc(100vh - var(--home-rest, 30rem)), 54rem);
+  height: clamp(18rem, calc(100svh - var(--home-rest, 30rem)), 54rem);
   display: grid; place-items: center; text-align: center; color: #fff;
 }
 .hero-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -283,3 +284,19 @@ a.card p { margin: 0; color: var(--muted); }
 .contact-list dd { margin: 0; font-size: 1.15rem; overflow-wrap: anywhere; }
 .contact-note { display: block; font-size: 0.95rem; color: var(--muted); margin-top: 0.2rem; }
 @media (max-width: 480px) { .contact-list > div { grid-template-columns: 1fr; gap: 0.15rem; } }
+
+/* Home page: slimmer spacing and a one-line footer, so the header,
+   slideshow, service boxes and footer fit in one screen. */
+.page-home .slider.hero-slider { margin-bottom: 1.5rem; }
+.page-home .page > h2 { margin-top: 0; }
+.page-home .cards { margin: 0.75rem 0 0; }
+.page-home .card { padding: 1rem 1.1rem; }
+.page-home main.wrap { padding-bottom: 1.5rem; }
+.page-home .footer-cta { padding-bottom: 1.5rem; }
+.page-home .site-footer { padding: 1rem 0; }
+.page-home .footer-inner { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem 1.75rem; }
+.page-home .footer-logo { width: 40px; margin: 0; }
+.page-home .site-footer .brand { font-size: 1rem; }
+.page-home .footer-inner .footer-tagline { display: none; }
+.page-home .footer-inner .footer-links { margin: 0; gap: 0.5rem 1.75rem; }
+.page-home .footer-small { width: auto; padding-top: 0; border-top: 0; gap: 0.25rem 1.75rem; }

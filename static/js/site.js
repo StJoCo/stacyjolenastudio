@@ -1,15 +1,19 @@
 // Mobile menu toggle and dropdown menus. Everything works without this
 // script except opening the menus by tap on small screens.
-// Tell the CSS how tall the header is, so the home slideshow can fill
-// the rest of the screen.
+// Home page: measure everything except the slideshow (header, service
+// boxes, footer) so the CSS can size the slideshow to fill what's left of
+// the screen, and the whole page fits in one view.
 (function () {
-  var header = document.querySelector(".site-header");
-  if (!header) return;
+  var track = document.querySelector(".hero-slider .slides");
+  if (!track) return;
+  var root = document.documentElement;
   function measure() {
-    document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+    root.style.setProperty("--home-rest", (document.body.offsetHeight - track.offsetHeight) + "px");
   }
   measure();
   window.addEventListener("resize", measure);
+  // Fonts and images can change the page height once they load.
+  window.addEventListener("load", function () { measure(); window.dispatchEvent(new Event("resize")); });
 })();
 
 (function () {
