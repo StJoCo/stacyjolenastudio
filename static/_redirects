@@ -11,6 +11,12 @@
 /events                     /           301
 /event-details/*            /           301
 
+# Blog (removed Dec 2026): every old blog address goes to the home page
+/blog                       /           301
+/blog/*                     /           301
+/blog-feed.xml              /           301
+/post/*                     /           301
+
 # Wix Bookings service pages
 /service-page/coaching-30-minutes-1   /coaching     301
 /service-page/coaching-45-minutes     /coaching     301
@@ -20,13 +26,4 @@
 
 # Files and feeds
 /_files/ugd/16b44b_31011d5ebac94612b144c8c81cde0da4.pdf   /files/stacy-jolena-studio-contract-sample.pdf   301
-/blog-feed.xml              /blog    301
-/blog/page/*                /blog    301
 
-# Blog posts whose address changed
-/post/_cats          /post/cats      301
-/post/_aida          /post/aida      301
-/post/_honk          /post/honk      301
-/post/_1776          /post/1776      301
-/post/am%C3%A9lie    /post/amelie    301
-/post/amélie         /post/amelie    301

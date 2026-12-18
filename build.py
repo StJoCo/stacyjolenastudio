@@ -5,7 +5,7 @@ Plain Python 3 standard library only — no packages to install.
     python3 build.py            # build into public/
     python3 build.py --serve    # build, then preview at http://localhost:8000
 
-Content lives in content/pages/*.html and content/posts/*.html. Each file
+Content lives in content/pages/*.html. Each file
 starts with "key: value" lines, then a line with just ---, then the HTML body.
 """
 import datetime as dt
@@ -21,8 +21,6 @@ OUT = os.path.join(ROOT, "public")
 SITE = "https://www.stacyjolenastudio.com"
 NAME = "Stacy Jolena Studio"
 
-CATEGORIES = {"musical-theatre-listening": "Musical Theatre Listening"}
-
 # Main menu: (label, path) or (label, [(label, path), ...]) for a dropdown.
 NAV = [
     ("Home", "/"),
@@ -34,7 +32,6 @@ NAV = [
         ("Music Recording", "/recordings"),
     ]),
     ("Testimonials", "/testimonials"),
-    ("Blog", "/blog"),
     ("Book", "/book"),
     ("Contact", "/contact"),
 ]
@@ -68,7 +65,7 @@ def nav_html(current):
                 f'{html.escape(label)}</button><ul>{sub}</ul></li>'
             )
         else:
-            on = current == target or (target == "/blog" and current.startswith(("/blog", "/post/")))
+            on = current == target
             items.append(f'<li><a href="{target}"{" aria-current=page" if on else ""}>{html.escape(label)}</a></li>')
     return "".join(items)
 
@@ -124,21 +121,6 @@ def write(path, content):
         f.write(content)
 
 
-def nice_date(iso):
-    if not iso:
-        return ""
-    d = dt.date.fromisoformat(iso)
-    return d.strftime("%B ") + str(d.day) + d.strftime(", %Y")
-
-
-def post_card(p):
-    return (
-        f'<li class="post-card"><a href="{p["url"]}"><h2>{html.escape(p["title"])}</h2>'
-        f'<p class="meta">{nice_date(p["date"])}</p>'
-        f'<p>{html.escape(p["description"][:160])}{"…" if len(p["description"]) > 160 else ""}</p></a></li>'
-    )
-
-
 def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -156,51 +138,6 @@ def main():
         write(d["path"], render(d["path"], d["title"], d.get("description", ""), body, image=image,
                                 banner=banner, page_class=f'page-{fn[:-5]}'))
         urls.append(d["path"])
-
-    # Blog posts
-    posts_dir = os.path.join(ROOT, "content", "posts")
-    posts = []
-    for fn in sorted(os.listdir(posts_dir)):
-        if fn.endswith(".html"):
-            d = read_doc(os.path.join(posts_dir, fn))
-            d["name"] = fn[:-5]
-            d["url"] = f"/post/{d['name']}"
-            posts.append(d)
-    posts.sort(key=lambda p: (p["date"], p["title"]), reverse=True)
-    for p in posts:
-        cat = p.get("category", "")
-        cat_link = (f' · <a href="/blog/categories/{cat}">{html.escape(CATEGORIES.get(cat, cat))}</a>'
-                    if cat else "")
-        hero = (f'<img class="post-hero" src="/images/{p["image"]}" alt="" width="1200" height="630">'
-                if p.get("image") else "")
-        body = (
-            f'<article class="post"><p class="back"><a href="/blog">← All posts</a></p>{hero}'
-            f'<h1>{html.escape(p["title"])}</h1>'
-            f'<p class="meta">{html.escape(p.get("author", ""))} · {nice_date(p["date"])}{cat_link}</p>'
-            f'{p["body"]}</article>'
-        )
-        ld = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting",'
-              f'"headline":{_json(p["title"])},"datePublished":{_json(p["date"])},'
-              f'"dateModified":{_json(p.get("updated") or p["date"])},'
-              f'"author":{{"@type":"Person","name":{_json(p.get("author", ""))}}}}}</script>')
-        write(p["url"], render(p["url"], p["title"], p["description"], body, image=p.get("image", ""),
-                               page_class="page-post", extra_head=ld))
-        urls.append(p["url"])
-
-    # Blog index and category pages
-    intro = '<h1>Blog</h1>'
-    write("/blog", render("/blog", "Blog", f"News and musical theatre listening guides from {NAME}.",
-                          f'<section class="blog">{intro}<ul class="post-list">{"".join(map(post_card, posts))}</ul></section>',
-                          page_class="page-blog"))
-    urls.append("/blog")
-    for slug, label in CATEGORIES.items():
-        in_cat = [p for p in posts if p.get("category") == slug]
-        path = f"/blog/categories/{slug}"
-        write(path, render(path, label, f"{label} posts from {NAME}.",
-                           f'<section class="blog"><p class="back"><a href="/blog">← All posts</a></p>'
-                           f'<h1>{html.escape(label)}</h1><ul class="post-list">{"".join(map(post_card, in_cat))}</ul></section>',
-                           page_class="page-blog"))
-        urls.append(path)
 
     # 404, sitemap, robots
     with open(os.path.join(OUT, "404.html"), "w", encoding="utf-8") as f:
@@ -237,7 +174,7 @@ if __name__ == "__main__":
 
             def translate_path(self, path):
                 fs = super().translate_path(path)
-                # /blog -> blog.html even though a blog/ folder exists too
+                # /lessons -> lessons.html
                 if not path.split("?")[0].endswith("/") and os.path.isfile(fs + ".html"):
                     return fs + ".html"
                 # /lessons/ -> lessons.html too (Cloudflare redirects it to /lessons)

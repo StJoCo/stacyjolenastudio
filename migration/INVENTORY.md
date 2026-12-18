@@ -41,9 +41,9 @@ every page are in `wix-capture.json`.
 | `/book` | Book | Email-only booking (decided Dec 2026: no online booking) |
 | `/contact` | Contact | Email and phone, no form |
 | `/privacy` | Privacy Policy | Mentions credit-card data collected on the site: review once booking is decided |
-| `/blog` | Blog | Was not in the Wix menu; now is |
-| `/blog/categories/musical-theatre-listening` | Blog category | |
-| `/post/<name>` | 59 blog posts | 58 musical listening guides (2021–22) + showcase succulent post (May 2026) |
+| `/blog` | Blog | Removed Dec 2026 at Stacy's request: 301 to `/` |
+| `/blog/categories/musical-theatre-listening` | Blog category | Removed: 301 to `/` |
+| `/post/<name>` | 59 blog posts | Removed: 301 to `/` (the posts are still in the git history) |
 
 ### Blog posts whose address changes (301 redirect)
 

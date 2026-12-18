@@ -136,11 +136,10 @@ html, body { overflow-x: clip; }
 
 /* Content */
 main.wrap { padding-top: 2.5rem; padding-bottom: 2rem; min-height: 60vh; }
-.page, .post { max-width: 48rem; margin: 0 auto; }
+.page { max-width: 48rem; margin: 0 auto; }
 .page > h2:first-child, .page > h1:first-child { margin-top: 0; }
 .meta { color: var(--muted); font-size: 0.9rem; }
 .back { font-size: 0.9rem; }
-.post-hero { border-radius: 0.6rem; margin: 0 0 1.5rem; aspect-ratio: 1200 / 630; object-fit: cover; width: 100%; }
 .embed { position: relative; aspect-ratio: 16 / 9; margin: 1.5rem 0; }
 .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 0.5rem; }
 
@@ -163,12 +162,6 @@ main.wrap { padding-top: 2.5rem; padding-bottom: 2rem; min-height: 60vh; }
 .save { display: inline-block; background: var(--teal-soft); color: var(--teal); font-weight: 700; font-size: 0.85rem; border-radius: 1rem; padding: 0.1rem 0.65rem; }
 .creds { display: block; font-size: 1rem; color: var(--muted); font-weight: 500; margin-top: 0.4rem; }
 
-/* Blog */
-.post-list { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; }
-.post-card a { display: block; height: 100%; background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--dusty); border-radius: 0.75rem; padding: 1.25rem; color: var(--ink); text-decoration: none; font-weight: 400; }
-.post-card a:hover { border-color: var(--dusty); }
-.post-card h2 { font-size: 1.2rem; margin: 0 0 0.25rem; }
-.post-card p:last-child { margin: 0; color: var(--muted); font-size: 0.95rem; }
 
 /* Footer */
 .site-footer { background: var(--navy); color: #dfe5ef; padding: 2.75rem 0 1.5rem; font-size: 0.95rem; }

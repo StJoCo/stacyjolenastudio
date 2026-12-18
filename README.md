@@ -7,7 +7,6 @@ small Python build script: nothing to install, no WordPress, no page builder.
 
 ```
 content/pages/   one file per page (home, lessons, coaching, …)
-content/posts/   one file per blog post
 templates/       the layout every page shares (header, menu, footer)
 static/          CSS, JavaScript, images, files, and Cloudflare's _redirects
                  and _headers, all copied as-is
@@ -27,9 +26,6 @@ path: /lessons
 <h1>Private Lessons</h1>
 <p>…</p>
 ```
-
-Blog posts use `title`, `slug`, `date`, `updated`, `author`, `category`,
-`description` and `image` (a file in `static/images/`, or blank).
 
 ## Build and preview
 
