@@ -277,4 +277,5 @@ a.card p { margin: 0; color: var(--muted); }
 .contact-list > div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; align-items: baseline; padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
 .contact-list dt { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .contact-list dd { margin: 0; font-size: 1.15rem; overflow-wrap: anywhere; }
+.contact-note { display: block; font-size: 0.95rem; color: var(--muted); margin-top: 0.2rem; }
 @media (max-width: 480px) { .contact-list > div { grid-template-columns: 1fr; gap: 0.15rem; } }
