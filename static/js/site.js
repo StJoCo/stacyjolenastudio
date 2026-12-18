@@ -29,3 +29,43 @@
     });
   });
 })();
+
+// Pageable boxes (testimonials): arrows, dots, and swipe via CSS scroll-snap.
+(function () {
+  document.querySelectorAll("[data-slider]").forEach(function (box) {
+    var track = box.querySelector(".slides");
+    var slides = Array.prototype.slice.call(track.children);
+    var dots = box.querySelector(".slider-dots");
+    var current = 0;
+    function go(i) {
+      current = (i + slides.length) % slides.length;
+      track.scrollTo({ left: current * track.clientWidth });
+      fit();
+    }
+    slides.forEach(function (slide, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", "Show testimonial " + (i + 1) + " of " + slides.length);
+      b.addEventListener("click", function () { go(i); });
+      dots.appendChild(b);
+    });
+    function fit() { track.style.height = slides[current].offsetHeight + "px"; }
+    function mark() {
+      current = Math.round(track.scrollLeft / track.clientWidth);
+      fit();
+      Array.prototype.forEach.call(dots.children, function (d, i) {
+        d.setAttribute("aria-current", i === current ? "true" : "false");
+      });
+    }
+    var t;
+    track.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(mark, 60); });
+    box.querySelector(".slider-prev").addEventListener("click", function () { go(current - 1); });
+    box.querySelector(".slider-next").addEventListener("click", function () { go(current + 1); });
+    box.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") go(current - 1);
+      if (e.key === "ArrowRight") go(current + 1);
+    });
+    window.addEventListener("resize", function () { track.scrollLeft = current * track.clientWidth; fit(); });
+    mark();
+  });
+})();
