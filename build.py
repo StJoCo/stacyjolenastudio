@@ -191,6 +191,9 @@ def main():
     with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 
+    # Lets anyone check which build is live: /version.txt
+    with open(os.path.join(OUT, "version.txt"), "w", encoding="utf-8") as f:
+        f.write(dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") + "\n")
     print(f"Built {len(urls)} pages into public/")
 
 

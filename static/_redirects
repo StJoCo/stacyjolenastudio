@@ -16,7 +16,6 @@
 /service-page/coaching-45-minutes     /coaching     301
 /service-page/coaching-60-minutes     /coaching     301
 /service-page/music-recording   /recordings   301
-/service-page/*                 /book         301
 /book-online                    /book         301
 
 # Files and feeds
