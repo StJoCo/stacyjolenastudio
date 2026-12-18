@@ -7,7 +7,8 @@ See README.md for the layout and migration/INVENTORY.md for the Wix move.
   third-party scripts (fonts, analytics, widgets) without asking Stacy first:
   the point of this site is that nothing outside it is needed.
 - Keep Stacy's wording on pages as written unless she asks for changes.
-- Hosted on Cloudflare Pages (free plan; Vercel's free plan is non-commercial only).
+- Hosted on Cloudflare Workers static assets (free plan; Vercel's free plan is
+  non-commercial only). Settings in wrangler.jsonc; pushes to main deploy.
 - Every page or post that moves or is removed needs a 301 redirect in static/_redirects.
 - After any change, run `python3 build.py` and check the page in the preview.
 - Prices are in Canadian dollars.

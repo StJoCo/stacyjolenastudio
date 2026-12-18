@@ -9,7 +9,7 @@ every page are in `wix-capture.json`.
 |---|---|---|
 | Domain registration | Wix | Renews Jul 27, 2027. Transfer away before then. |
 | DNS | Wix (`ns6/ns7.wixdns.net`) | Must copy email records before switching. |
-| Website | Wix Premium "Core" → Cloudflare Pages | Wix renews Aug 7, 2027. Turn off auto-renew after launch. |
+| Website | Wix Premium "Core" → Cloudflare Workers | Wix renews Aug 7, 2027. Turn off auto-renew after launch. |
 | Email | Google Workspace | **Billing moved from Wix to Google directly, Dec 2026.** |
 | Google Business Profile | Stacy's Google account | Independent of Wix. |
 
@@ -22,7 +22,7 @@ every page are in `wix-capture.json`.
 | `@` | TXT | `google-site-verification=XyJQ9nSqHFtSZNW499i9iQlLaAhiPFCTB1721hnMy_4` |
 | `_dmarc` | TXT | `v=DMARC1; p=none; rua=mailto:info@stacyjolenastudio.com` (replaces Wix's CNAME to `_dmarc.wixemails.com`) |
 | `google._domainkey` | TXT | **New:** generate in Google Admin → Apps → Gmail → Authenticate email (DKIM is not set up today) |
-| `www` | CNAME | The project's `.pages.dev` address, shown when the domain is added in Cloudflare Pages |
+| `www` | CNAME | Set by Cloudflare when the domain is added to the Worker as a custom domain |
 
 ## Pages (84 URLs in the Wix sitemap)
 

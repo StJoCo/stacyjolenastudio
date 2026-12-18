@@ -1,4 +1,4 @@
-# Cloudflare Pages redirects: old Wix address -> new address.
+# Cloudflare redirects: old Wix address -> new address.
 # One rule per line: <from> <to> 301. The first matching line wins,
 # so specific rules go above general ones.
 

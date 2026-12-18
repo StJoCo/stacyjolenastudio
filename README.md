@@ -12,6 +12,7 @@ templates/       the layout every page shares (header, menu, footer)
 static/          CSS, JavaScript, images, files, and Cloudflare's _redirects
                  and _headers, all copied as-is
 build.py         turns the above into the finished site in public/
+wrangler.jsonc   Cloudflare settings: serve public/ as a static site
 migration/       one-time scripts and notes from moving off Wix
 ```
 
@@ -44,9 +45,11 @@ The second command builds the site and serves it at http://localhost:8000.
 
 ## Publishing
 
-Hosted on Cloudflare Pages, connected to github.com/StJoCo/stacyjolenastudio.
-Every push to `main` goes live automatically.
+Hosted on Cloudflare Workers (static assets only, free plan), connected to
+github.com/StJoCo/stacyjolenastudio. Every push to `main` goes live
+automatically.
 
-Cloudflare Pages settings: build command `python3 build.py`, output
-directory `public`. Pages serve `/lessons` from `public/lessons.html`.
-Redirects from old Wix addresses are in `static/_redirects`.
+Cloudflare build settings: build command `python3 build.py`, deploy command
+`npx wrangler deploy` (reads `wrangler.jsonc`). `/lessons` is served from
+`public/lessons.html`. Redirects from old Wix addresses are in
+`static/_redirects`, response headers in `static/_headers`.

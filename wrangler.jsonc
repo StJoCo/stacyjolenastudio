@@ -1,0 +1,13 @@
+// Cloudflare Workers settings. The site is static: Cloudflare serves the
+// files that `python3 build.py` writes into public/. No server code runs.
+{
+  "name": "stacyjolenastudio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    // /lessons is served from public/lessons.html, with no trailing slash.
+    "html_handling": "auto-trailing-slash",
+    // Unknown addresses get public/404.html with a 404 status.
+    "not_found_handling": "404-page"
+  }
+}

@@ -93,7 +93,7 @@ def render(path, title, description, body, *, image="", page_class="", extra_hea
 
 
 def write(path, content):
-    # /lessons -> public/lessons.html. Cloudflare Pages serves it at /lessons
+    # /lessons -> public/lessons.html. Cloudflare serves it at /lessons
     # (no trailing slash, matching the old Wix addresses).
     dest = os.path.join(OUT, path.strip("/") + ".html") if path != "/" else os.path.join(OUT, "index.html")
     os.makedirs(os.path.dirname(dest), exist_ok=True)
