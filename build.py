@@ -216,6 +216,9 @@ if __name__ == "__main__":
                 # /blog -> blog.html even though a blog/ folder exists too
                 if not path.split("?")[0].endswith("/") and os.path.isfile(fs + ".html"):
                     return fs + ".html"
+                # /lessons/ -> lessons.html too (Cloudflare redirects it to /lessons)
+                if path.split("?")[0] not in ("", "/") and os.path.isfile(fs.rstrip("/") + ".html"):
+                    return fs.rstrip("/") + ".html"
                 return fs
 
             def send_error(self, code, message=None, explain=None):
