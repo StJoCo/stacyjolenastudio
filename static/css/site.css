@@ -170,21 +170,26 @@ main { padding-top: 2.5rem; padding-bottom: 4rem; min-height: 60vh; }
 .post-card p:last-child { margin: 0; color: var(--muted); font-size: 0.95rem; }
 
 /* Footer */
-.site-footer { background: var(--navy); color: #dfe5ef; padding: 2.5rem 0; font-size: 0.95rem; }
+.site-footer { background: var(--navy); color: #dfe5ef; padding: 2.75rem 0 1.5rem; font-size: 0.95rem; }
 .site-footer a { color: var(--dusty-light); text-decoration: none; }
 .site-footer a:hover { color: #fff; }
-.site-footer .brand { color: #fff; }
-.footer-logo { width: 56px; height: auto; margin-bottom: 0.5rem; }
-.footer-cta { display: flex; justify-content: center; align-items: center; gap: 0.75rem; padding: 0 1rem 2.5rem; }
+.footer-inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.footer-inner p { margin: 0; }
+.footer-logo { width: 56px; height: auto; margin-bottom: 0.6rem; }
+.site-footer .brand { color: #fff; font-size: 1.2rem; }
+.footer-inner .footer-tagline { margin-top: 0.25rem; }
+.footer-inner .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 2rem; margin: 1.25rem 0 1.5rem; }
+.footer-small {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.5rem; width: 100%;
+  padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.15); font-size: 0.85rem; color: #b9c3d3;
+}
+.footer-cta { display: flex; justify-content: center; gap: 1rem; padding: 0.5rem 1rem 2.5rem; flex-wrap: wrap; }
 .footer-cta .pill {
+  min-width: 12rem; text-align: center;
   background: var(--navy); color: #fff; text-decoration: none; text-transform: uppercase; letter-spacing: 0.08em;
-  font-size: 0.9rem; font-weight: 700; padding: 0.75rem 1.5rem; border-radius: 2rem;
+  font-size: 0.9rem; font-weight: 700; padding: 0.8rem 1.5rem; border-radius: 2rem;
 }
 .footer-cta .pill:hover { background: #26334a; }
-.footer-cta .round { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--grey); color: #fff; }
-.footer-cta .round:hover { background: var(--navy); }
-.footer-inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem; }
-.footer-inner p { margin: 0 0 0.35rem; }
 
 /* Home */
 .hero { background: var(--tint); border-radius: 1rem; padding: 2.75rem 2.25rem 2.25rem; margin-bottom: 1rem; }
