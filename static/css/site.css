@@ -116,7 +116,7 @@ html, body { overflow-x: clip; }
 
 /* Full-width navy band inside a page (intro text), like the Wix site */
 .band {
-  margin: 0 calc(50% - 50vw) 2.5rem; padding: 2.5rem max(1.25rem, calc(50vw - 25rem));
+  margin: 0 calc(50% - 50vw) 2.5rem; padding: 3rem max(1.25rem, calc(50vw - 25rem));
   background: var(--navy); color: #eef1f6; text-align: center;
 }
 .band h1, .band h2 { color: #fff; margin-top: 0; padding-bottom: 0.6rem; border-bottom: 1px solid rgba(255,255,255,0.35); }
@@ -134,7 +134,7 @@ html, body { overflow-x: clip; }
 .portrait { width: 11rem; height: 11rem; border-radius: 50%; object-fit: cover; margin: 0 auto 1.5rem; box-shadow: 0 6px 24px rgba(50,65,88,0.18); }
 
 /* Content */
-main { padding-top: 2.5rem; padding-bottom: 4rem; min-height: 60vh; }
+main.wrap { padding-top: 2.5rem; padding-bottom: 4rem; min-height: 60vh; }
 .page, .post { max-width: 48rem; margin: 0 auto; }
 .page > h2:first-child, .page > h1:first-child { margin-top: 0; }
 .meta { color: var(--muted); font-size: 0.9rem; }
@@ -247,7 +247,7 @@ a.card p { margin: 0; color: var(--muted); }
 }
 
 /* Home slideshow: full width, one service per slide */
-.page-home main { padding-top: 0; }
+.page-home main.wrap { padding-top: 0; }
 .slider.hero-slider { max-width: none; margin: 0 calc(50% - 50vw) 2.5rem; padding: 0; border-radius: 0; background: var(--navy); }
 .hero-slide {
   flex: 0 0 100%; scroll-snap-align: center; position: relative; overflow: hidden;
