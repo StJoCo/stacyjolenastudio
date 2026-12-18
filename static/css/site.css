@@ -290,7 +290,10 @@ a.card p { margin: 0; color: var(--muted); }
 .page-home .slider.hero-slider { margin-bottom: 1.5rem; }
 .page-home .page > h2 { margin-top: 0; }
 .page-home .cards { margin: 0.75rem 0 0; }
-.page-home .card { padding: 1rem 1.1rem; }
+.page-home .cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 0.75rem; }
+.page-home .card { padding: 0.75rem 0.9rem; border-top-width: 3px; }
+.page-home .card h3 { font-size: 1rem; margin-bottom: 0.25rem; }
+.page-home a.card p { font-size: 0.88rem; line-height: 1.45; }
 .page-home main.wrap { padding-bottom: 1.5rem; }
 .page-home .footer-cta { padding-bottom: 1.5rem; }
 .page-home .site-footer { padding: 1rem 0; }
@@ -304,4 +307,8 @@ a.card p { margin: 0; color: var(--muted); }
   .page-home .footer-inner { flex-direction: column; gap: 0.5rem; }
   .page-home .footer-inner .footer-links { flex-direction: column; align-items: center; gap: 0.25rem; }
   .page-home .footer-small { justify-content: center; gap: 0.25rem 1.25rem; }
+}
+@media (max-width: 600px) {
+  .footer-cta { gap: 0.75rem; flex-wrap: nowrap; }
+  .footer-cta .pill { min-width: 0; flex: 1 1 0; max-width: 12rem; padding: 0.75rem 0.5rem; font-size: 0.82rem; }
 }
