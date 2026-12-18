@@ -134,7 +134,7 @@ html, body { overflow-x: clip; }
 .portrait { width: 11rem; height: 11rem; border-radius: 50%; object-fit: cover; margin: 0 auto 1.5rem; box-shadow: 0 6px 24px rgba(50,65,88,0.18); }
 
 /* Content */
-main.wrap { padding-top: 2.5rem; padding-bottom: 4rem; min-height: 60vh; }
+main.wrap { padding-top: 2.5rem; padding-bottom: 2rem; min-height: 60vh; }
 .page, .post { max-width: 48rem; margin: 0 auto; }
 .page > h2:first-child, .page > h1:first-child { margin-top: 0; }
 .meta { color: var(--muted); font-size: 0.9rem; }
@@ -183,7 +183,9 @@ main.wrap { padding-top: 2.5rem; padding-bottom: 4rem; min-height: 60vh; }
   display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.5rem; width: 100%;
   padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.15); font-size: 0.85rem; color: #b9c3d3;
 }
-.footer-cta { display: flex; justify-content: center; gap: 1rem; padding: 0.5rem 1rem 2.5rem; flex-wrap: wrap; }
+.footer-cta { display: flex; justify-content: center; gap: 1rem; padding: 0 1rem 2.5rem; flex-wrap: wrap; }
+.page-contact .footer-cta { display: none; }
+.page-contact main.wrap { padding-bottom: 4rem; }
 .footer-cta .pill {
   min-width: 12rem; text-align: center;
   background: var(--navy); color: #fff; text-decoration: none; text-transform: uppercase; letter-spacing: 0.08em;
@@ -269,3 +271,10 @@ a.card p { margin: 0; color: var(--muted); }
 @media (max-width: 600px) {
   .hero-text { padding: 0 1.25rem; }
 }
+
+/* Contact page: simple list instead of boxes */
+.contact-list { margin: 1.75rem 0 2rem; max-width: 34rem; border-top: 1px solid var(--line); }
+.contact-list > div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; align-items: baseline; padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+.contact-list dt { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.contact-list dd { margin: 0; font-size: 1.15rem; overflow-wrap: anywhere; }
+@media (max-width: 480px) { .contact-list > div { grid-template-columns: 1fr; gap: 0.15rem; } }
