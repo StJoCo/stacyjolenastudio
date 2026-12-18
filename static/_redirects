@@ -12,7 +12,9 @@
 /event-details/*            /           301
 
 # Wix Bookings service pages
-/service-page/coaching-*        /coaching     301
+/service-page/coaching-30-minutes-1   /coaching     301
+/service-page/coaching-45-minutes     /coaching     301
+/service-page/coaching-60-minutes     /coaching     301
 /service-page/music-recording   /recordings   301
 /service-page/*                 /book         301
 /book-online                    /book         301
