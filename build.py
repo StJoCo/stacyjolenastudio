@@ -93,8 +93,9 @@ def render(path, title, description, body, *, image="", page_class="", extra_hea
 
 
 def write(path, content):
-    # /lessons -> public/lessons/index.html (served as /lessons)
-    dest = os.path.join(OUT, path.strip("/"), "index.html") if path != "/" else os.path.join(OUT, "index.html")
+    # /lessons -> public/lessons.html. Cloudflare Pages serves it at /lessons
+    # (no trailing slash, matching the old Wix addresses).
+    dest = os.path.join(OUT, path.strip("/") + ".html") if path != "/" else os.path.join(OUT, "index.html")
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     with open(dest, "w", encoding="utf-8") as f:
         f.write(content)
@@ -203,6 +204,29 @@ if __name__ == "__main__":
     if "--serve" in sys.argv:
         import functools
         import http.server
-        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=OUT)
-        print("Preview at http://localhost:8000  (Ctrl+C to stop)")
-        http.server.ThreadingHTTPServer(("127.0.0.1", 8000), handler).serve_forever()
+
+        class Preview(http.server.SimpleHTTPRequestHandler):
+            """Serve /lessons from lessons.html, the way Cloudflare Pages does."""
+
+            def translate_path(self, path):
+                fs = super().translate_path(path)
+                # /blog -> blog.html even though a blog/ folder exists too
+                if not path.split("?")[0].endswith("/") and os.path.isfile(fs + ".html"):
+                    return fs + ".html"
+                return fs
+
+            def send_error(self, code, message=None, explain=None):
+                if code == 404:
+                    body = open(os.path.join(OUT, "404.html"), "rb").read()
+                    self.send_response(404)
+                    self.send_header("Content-Type", "text/html; charset=utf-8")
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                else:
+                    super().send_error(code, message, explain)
+
+        port = int(sys.argv[sys.argv.index("--serve") + 1]) if len(sys.argv) > sys.argv.index("--serve") + 1 else 8000
+        handler = functools.partial(Preview, directory=OUT)
+        print(f"Preview at http://localhost:{port}  (Ctrl+C to stop)")
+        http.server.ThreadingHTTPServer(("127.0.0.1", port), handler).serve_forever()

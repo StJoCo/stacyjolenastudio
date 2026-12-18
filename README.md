@@ -9,9 +9,9 @@ small Python build script: nothing to install, no WordPress, no page builder.
 content/pages/   one file per page (home, lessons, coaching, …)
 content/posts/   one file per blog post
 templates/       the layout every page shares (header, menu, footer)
-static/          CSS, JavaScript, images and files copied as-is
+static/          CSS, JavaScript, images, files, and Cloudflare's _redirects
+                 and _headers, all copied as-is
 build.py         turns the above into the finished site in public/
-vercel.json      hosting settings and redirects from old Wix addresses
 migration/       one-time scripts and notes from moving off Wix
 ```
 
@@ -44,6 +44,9 @@ The second command builds the site and serves it at http://localhost:8000.
 
 ## Publishing
 
-Vercel builds the site with `python3 build.py` and serves `public/`. See
-`vercel.json`. The site is not deployed yet: see `migration/INVENTORY.md`
-for the switch-over plan.
+Hosted on Cloudflare Pages, connected to github.com/StJoCo/stacyjolenastudio.
+Every push to `main` goes live automatically.
+
+Cloudflare Pages settings: build command `python3 build.py`, output
+directory `public`. Pages serve `/lessons` from `public/lessons.html`.
+Redirects from old Wix addresses are in `static/_redirects`.

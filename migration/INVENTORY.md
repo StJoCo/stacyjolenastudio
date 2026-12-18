@@ -9,7 +9,7 @@ every page are in `wix-capture.json`.
 |---|---|---|
 | Domain registration | Wix | Renews Jul 27, 2027. Transfer away before then. |
 | DNS | Wix (`ns6/ns7.wixdns.net`) | Must copy email records before switching. |
-| Website | Wix Premium "Core" | Renews Aug 7, 2027. Turn off auto-renew after launch. |
+| Website | Wix Premium "Core" → Cloudflare Pages | Wix renews Aug 7, 2027. Turn off auto-renew after launch. |
 | Email | Google Workspace | **Billing moved from Wix to Google directly, Dec 2026.** |
 | Google Business Profile | Stacy's Google account | Independent of Wix. |
 
@@ -22,7 +22,7 @@ every page are in `wix-capture.json`.
 | `@` | TXT | `google-site-verification=XyJQ9nSqHFtSZNW499i9iQlLaAhiPFCTB1721hnMy_4` |
 | `_dmarc` | TXT | `v=DMARC1; p=none; rua=mailto:info@stacyjolenastudio.com` (replaces Wix's CNAME to `_dmarc.wixemails.com`) |
 | `google._domainkey` | TXT | **New:** generate in Google Admin → Apps → Gmail → Authenticate email (DKIM is not set up today) |
-| `@` / `www` | A / CNAME | Vercel's values, shown when the domain is added to the Vercel project |
+| `www` | CNAME | The project's `.pages.dev` address, shown when the domain is added in Cloudflare Pages |
 
 ## Pages (84 URLs in the Wix sitemap)
 
@@ -67,7 +67,7 @@ every page are in `wix-capture.json`.
 | `/service-page/music-recording` | `/recordings` | Wix Bookings service page |
 | `/_files/ugd/16b44b_3101…pdf` | `/files/stacy-jolena-studio-contract-sample.pdf` | Contract sample |
 
-All redirects live in `vercel.json`.
+All redirects live in `static/_redirects`.
 
 ## Wix features that need a replacement
 
