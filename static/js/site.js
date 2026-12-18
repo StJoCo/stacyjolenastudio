@@ -133,3 +133,23 @@
     mark();
   });
 })();
+
+// Testimonials: long quotes show a few lines with a Read more / Read less link.
+// Without this script every quote simply shows in full.
+(function () {
+  document.querySelectorAll(".quote-card[data-long]").forEach(function (card) {
+    var body = card.querySelector(".quote-body");
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "quote-more";
+    btn.setAttribute("aria-expanded", "false");
+    btn.textContent = "Read more";
+    card.classList.add("clamped");
+    btn.addEventListener("click", function () {
+      var open = card.classList.toggle("clamped") === false;
+      btn.textContent = open ? "Read less" : "Read more";
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    body.after(btn);
+  });
+})();
