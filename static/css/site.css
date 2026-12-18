@@ -75,8 +75,6 @@ html, body { overflow-x: clip; }
 }
 #site-nav a:hover, #site-nav button:hover { background: var(--tint); }
 #site-nav a[aria-current="page"], #site-nav .active > button { color: var(--teal); font-weight: 700; box-shadow: inset 0 -2px 0 var(--dusty); border-radius: 0; }
-#site-nav a[href="/book"] { background: var(--teal); color: #fff; font-weight: 700; border-radius: 0.4rem; box-shadow: none; }
-#site-nav a[href="/book"]:hover { background: #164c4a; }
 .has-sub { position: relative; }
 .has-sub > button::after { content: " ▾"; font-size: 0.75em; }
 .has-sub > ul {
