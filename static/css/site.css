@@ -324,6 +324,7 @@ a.card p { margin: 0; color: var(--muted); }
   .page-studio .page, .page-stacy .page { max-width: 68rem; }
   .page-studio main.wrap, .page-stacy main.wrap { padding-top: 1.75rem; padding-bottom: 1.25rem; min-height: 0; }
   .page-studio .band { padding: 2rem max(1.25rem, calc(50vw - 34rem)); margin-bottom: 1.5rem; }
+  .page-studio .page > .band:first-child { margin-top: -1.75rem; }
   .page-studio .band h1 { margin-bottom: 1rem; }
   .page-studio .page > ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 2.5rem; margin-top: 0.75rem; }
   .page-stacy .page { display: grid; grid-template-columns: 15rem 1fr; column-gap: 3.5rem; align-items: start; }
