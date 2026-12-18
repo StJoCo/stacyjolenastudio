@@ -1,0 +1,44 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "python3 build.py",
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/covid", "destination": "/", "permanent": true },
+    { "source": "/copy-of-covid-19-policy", "destination": "/", "permanent": true },
+    { "source": "/copy-of-private-lessons", "destination": "/lessons", "permanent": true },
+    { "source": "/members", "destination": "/", "permanent": true },
+    { "source": "/resources", "destination": "/", "permanent": true },
+    { "source": "/events", "destination": "/", "permanent": true },
+    { "source": "/event-details/:slug*", "destination": "/", "permanent": true },
+    { "source": "/service-page/coaching-:length*", "destination": "/coaching", "permanent": true },
+    { "source": "/service-page/music-recording", "destination": "/recordings", "permanent": true },
+    { "source": "/service-page/:slug*", "destination": "/book", "permanent": true },
+    { "source": "/book-online", "destination": "/book", "permanent": true },
+    { "source": "/_files/ugd/16b44b_31011d5ebac94612b144c8c81cde0da4.pdf", "destination": "/files/stacy-jolena-studio-contract-sample.pdf", "permanent": true },
+    { "source": "/blog-feed.xml", "destination": "/blog", "permanent": true },
+    { "source": "/blog/page/:n*", "destination": "/blog", "permanent": true },
+    { "source": "/post/_cats", "destination": "/post/cats", "permanent": true },
+    { "source": "/post/_aida", "destination": "/post/aida", "permanent": true },
+    { "source": "/post/_honk", "destination": "/post/honk", "permanent": true },
+    { "source": "/post/_1776", "destination": "/post/1776", "permanent": true },
+    { "source": "/post/am%C3%A9lie", "destination": "/post/amelie", "permanent": true },
+    { "source": "/post/amélie", "destination": "/post/amelie", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ]
+}
