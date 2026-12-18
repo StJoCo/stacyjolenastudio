@@ -263,10 +263,15 @@ a.card p { margin: 0; color: var(--muted); }
 .hero-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero-slide.photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(28,35,48,0.2), rgba(28,35,48,0.6)); }
 .hero-text { position: relative; z-index: 1; padding: 0 4.5rem; }
-.hero-text .eyebrow { color: #fff; font-size: clamp(1.4rem, 3.5vw, 2.4rem); letter-spacing: 0.02em; text-transform: none; font-weight: 500; margin: 0; }
+.hero-text .eyebrow, .hero-text h1.eyebrow {
+  display: inline-block; color: #fff; font-size: clamp(0.75rem, 1.4vw, 0.95rem); font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase; line-height: 1.4;
+  margin: 0 0 0.9rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--dusty-light);
+  text-shadow: 0 1px 8px rgba(0,0,0,0.45);
+}
 .hero-text h1, .hero-text h2 {
   color: #fff; margin: 0 0 0.5rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em;
-  font-size: clamp(2rem, 6vw, 4.25rem); text-shadow: 0 2px 18px rgba(0,0,0,0.35);
+  font-size: clamp(2.2rem, 10.5vw, 6.5rem); line-height: 1.05; text-shadow: 0 2px 18px rgba(0,0,0,0.35);
 }
 .hero-text .tagline { font-size: clamp(1.1rem, 2.6vw, 1.75rem); font-weight: 600; margin: 0 0 1.25rem; text-shadow: 0 1px 10px rgba(0,0,0,0.4); }
 .page .hero-text a.button { background: var(--dusty); color: var(--ink); border-radius: 2rem; padding: 0.7rem 1.6rem; margin: 0; }
@@ -275,6 +280,7 @@ a.card p { margin: 0; color: var(--muted); }
 .hero-slider .slider-prev, .hero-slider .slider-next { background: rgba(28,35,48,0.25); }
 @media (max-width: 600px) {
   .hero-text { padding: 0 1.25rem; }
+  .page .hero-text a.button { font-size: 0.85rem; padding: 0.6rem 1.1rem; white-space: nowrap; }
 }
 
 /* Contact page: simple list instead of boxes */
