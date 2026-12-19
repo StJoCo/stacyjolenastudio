@@ -87,7 +87,12 @@
         track.style.scrollBehavior = "";
       });
     }
+    var moved = false; // becomes true once the slides move by hand or on their own
+    ["touchstart", "click", "keydown"].forEach(function (ev) {
+      box.addEventListener(ev, function () { moved = true; }, { passive: true });
+    });
     function go(i) {
+      moved = true;
       // i may be -1 or n: that scrolls onto a copy, and mark() then jumps.
       var p = loop ? i + off : (i + n) % n;
       current = (i % n + n) % n;
@@ -164,6 +169,16 @@
     }
     jump(off);
     mark();
+    // Phones sometimes show the copy before the first slide (Collaborate) when the
+    // page opens, reloads or is returned to. Until someone moves it, put it back on
+    // the first slide once everything has loaded.
+    function settle() {
+      if (moved) return;
+      jump(off); current = 0; fit(); paint();
+    }
+    requestAnimationFrame(settle);
+    window.addEventListener("load", settle);
+    window.addEventListener("pageshow", settle);
   });
 })();
 

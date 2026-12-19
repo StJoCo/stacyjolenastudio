@@ -95,7 +95,25 @@ def banner_html(meta, body):
     return f'<section class="page-banner">{img}<h1>{heading}</h1></section>', body, f"{name}-1600.jpg"
 
 
-def render(path, title, description, body, *, image="", page_class="", extra_head="", banner=""):
+DEFAULT_CTA = ('<a class="pill" href="/contact">Contact us</a>\n'
+               '  <a class="pill" href="/testimonials">Testimonials</a>')
+
+
+def cta_html(line):
+    """Buttons above the footer. A page's "cta:" header line swaps the usual
+    Contact us / Testimonials pair for one button:  cta: Button text | /link
+    "cta: none" leaves the buttons off that page."""
+    if line.lower() == "none":
+        return ""
+    if not line:
+        inner = DEFAULT_CTA
+    else:
+        text, _, href = line.rpartition("|")
+        inner = f'<a class="pill pill-wide" href="{html.escape(href.strip(), quote=True)}">{html.escape(text.strip())}</a>'
+    return f'<div class="footer-cta">\n  {inner}\n</div>'
+
+
+def render(path, title, description, body, *, image="", page_class="", extra_head="", banner="", cta=""):
     full_title = title if NAME in title else f"{title} | {NAME}"
     og_image = f"{SITE}/images/{image or 'welcome-1600.jpg'}"
     return LAYOUT.substitute(
@@ -109,6 +127,7 @@ def render(path, title, description, body, *, image="", page_class="", extra_hea
         page_class=page_class,
         extra_head=extra_head,
         year=dt.date.today().year,
+        footer_cta=cta_html(cta),
     )
 
 
@@ -136,7 +155,7 @@ def main():
         banner, inner, image = banner_html(d, d["body"])
         body = f'<article class="page">{inner}</article>'
         write(d["path"], render(d["path"], d["title"], d.get("description", ""), body, image=image,
-                                banner=banner, page_class=f'page-{fn[:-5]}'))
+                                banner=banner, page_class=f'page-{fn[:-5]}', cta=d.get("cta", "")))
         urls.append(d["path"])
 
     # 404, sitemap, robots
