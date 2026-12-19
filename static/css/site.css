@@ -408,3 +408,9 @@ body .footer-small { width: auto; padding-top: 0; border-top: 0; gap: 0.25rem 1.
   .page-studio .page > h2 { margin-top: 1rem; }
   .page-stacy .page > p { margin-bottom: 0.7rem; }
 }
+
+/* Short pages: the footer sits at the bottom of the window instead of partway up.
+   (Home sizes its slideshow to the window itself, so it is left out.) */
+body:not(.page-home) { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+body:not(.page-home) > main { flex: 1 0 auto; width: 100%; }
+body:not(.page-home) > :not(main) { flex-shrink: 0; }
