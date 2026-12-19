@@ -458,7 +458,10 @@ body:not(.page-home) > :not(main) { flex-shrink: 0; }
 .area-map svg { display: block; width: 100%; height: auto; font-family: inherit; border-radius: 0.75rem; border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(50, 65, 88, 0.08); }
 .area-map figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.5rem; }
 @media (min-width: 800px) {
-  .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 3rem; align-items: start; }
-  .contact-grid .contact-list { margin-bottom: 1.75rem; }
-  .area-map { margin-top: 0.4rem; }
+  /* map on the left, details on the right, both lined up along the middle */
+  .contact-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3rem; align-items: center; }
+  .contact-grid .area-map { order: -1; margin: 0; }
+  .contact-grid > div > :first-child { margin-top: 0; }
+  .contact-grid .contact-list { margin: 1.5rem 0; }
+  .contact-grid > div > :last-child { margin-bottom: 0; }
 }
