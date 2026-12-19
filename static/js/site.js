@@ -77,10 +77,15 @@
     }
     var off = loop ? 1 : 0; // position of the real first slide in the track
     function jump(p) {
-      var b = track.style.scrollBehavior;
+      // Snapping is switched off for a moment so iPhones accept the jump
+      // instead of snapping back to the copy.
       track.style.scrollBehavior = "auto";
+      track.style.scrollSnapType = "none";
       track.scrollLeft = p * track.clientWidth;
-      track.style.scrollBehavior = b;
+      requestAnimationFrame(function () {
+        track.style.scrollSnapType = "";
+        track.style.scrollBehavior = "";
+      });
     }
     function go(i) {
       // i may be -1 or n: that scrolls onto a copy, and mark() then jumps.
@@ -104,30 +109,58 @@
       });
     }
     function mark() {
-      var p = Math.round(track.scrollLeft / track.clientWidth);
+      var exact = track.scrollLeft / track.clientWidth;
+      var p = Math.round(exact);
+      // Still gliding between two slides (a slow phone, or the finger let go
+      // mid-way): look again shortly rather than jumping from a half-way spot.
+      if (Math.abs(exact - p) > 0.02) { later(); return; }
       if (loop && p === 0) { p = n; jump(p); }
       else if (loop && p === n + 1) { p = 1; jump(p); }
       current = p - off;
       fit();
       paint();
     }
-    var t;
-    track.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(mark, 80); });
+    // Wait until the swipe has fully settled (a finger may still be down).
+    var t, touching = false;
+    function later() { clearTimeout(t); t = setTimeout(function () { if (!touching) mark(); else later(); }, 120); }
+    track.addEventListener("scroll", later, { passive: true });
+    track.addEventListener("touchstart", function () { touching = true; }, { passive: true });
+    track.addEventListener("touchend", function () { touching = false; later(); }, { passive: true });
+    track.addEventListener("touchcancel", function () { touching = false; later(); }, { passive: true });
     box.querySelector(".slider-prev").addEventListener("click", function () { go(current - 1); });
     box.querySelector(".slider-next").addEventListener("click", function () { go(current + 1); });
     box.addEventListener("keydown", function (e) {
       if (e.key === "ArrowLeft") go(current - 1);
       if (e.key === "ArrowRight") go(current + 1);
     });
-    window.addEventListener("resize", function () { jump(current + off); fit(); });
-    // Optional autoplay (data-autoplay="seconds"); pauses while hovered, focused or touched,
-    // and never runs for people who ask their device to reduce motion.
+    // Phones report a "resize" whenever the address bar slides in or out while
+    // scrolling the page; only a real change of width should move the slides.
+    var width = track.clientWidth;
+    window.addEventListener("resize", function () {
+      if (track.clientWidth === width) return;
+      width = track.clientWidth;
+      jump(current + off); fit();
+    });
+    // Optional autoplay (data-autoplay="seconds"); pauses while a mouse is over it or
+    // keyboard focus is in it, and for a while after anyone touches, clicks or swipes it.
+    // Never runs for people who ask their device to reduce motion.
     var secs = parseFloat(box.getAttribute("data-autoplay"));
     if (secs && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      var paused = false;
-      ["mouseenter", "focusin", "touchstart"].forEach(function (ev) { box.addEventListener(ev, function () { paused = true; }, { passive: true }); });
-      ["mouseleave", "focusout"].forEach(function (ev) { box.addEventListener(ev, function () { paused = false; }); });
-      setInterval(function () { if (!paused && !document.hidden) go(current + 1); }, secs * 1000);
+      var hover = false, focus = false, touchedAt = 0;
+      box.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hover = true; });
+      box.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hover = false; });
+      box.addEventListener("focusin", function (e) { focus = !!(e.target.matches && e.target.matches(":focus-visible")); });
+      box.addEventListener("focusout", function () { focus = false; });
+      // Any tap, swipe, click or key press restarts the wait, so it never moves
+      // straight after someone has just picked a slide.
+      ["touchstart", "touchend", "click", "keydown"].forEach(function (ev) {
+        box.addEventListener(ev, function () { touchedAt = Date.now(); }, { passive: true });
+      });
+      setInterval(function () {
+        if (hover || focus || touching || document.hidden) return;
+        if (Date.now() - touchedAt < secs * 1500) return;
+        go(current + 1);
+      }, secs * 1000);
     }
     jump(off);
     mark();
