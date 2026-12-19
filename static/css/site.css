@@ -357,3 +357,17 @@ a.card p { margin: 0; color: var(--muted); }
 .quote-card.clamped .quote-body { max-height: 11.5em; overflow: hidden; -webkit-mask-image: linear-gradient(#000 65%, transparent); mask-image: linear-gradient(#000 65%, transparent); }
 .quote-more { background: none; border: 0; padding: 0; margin: 0.25rem 0 0; color: var(--teal); font: inherit; font-weight: 600; font-size: 0.9rem; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
 @media (max-width: 600px) { .slider.feature-slider { padding: 0.75rem 0 2.75rem; } }
+
+/* Book page on phones: each coaching option is one compact row, price left, button right */
+@media (max-width: 600px) {
+  .page-book .cards { gap: 0.75rem; margin: 1rem 0; }
+  .page-book .card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 1rem; padding: 0.9rem 1.1rem; }
+  .page-book .card h4 { grid-column: 1; margin: 0; }
+  .page-book .card .price { grid-column: 1; margin: 0; }
+  .page-book .card p:last-child { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+  .page-book .card .button { white-space: nowrap; padding: 0.6rem 1rem; font-size: 0.88rem; }
+  .page-book .card h4 { white-space: nowrap; }
+  .page-book .price:has(.price-note) { flex-wrap: wrap; gap: 0.2rem 0.5rem; }
+  .page-book .price-note { white-space: nowrap; }
+}
+@media (max-width: 360px) { .page-book .price-note { white-space: normal; } }
