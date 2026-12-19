@@ -375,7 +375,7 @@ body .footer-small { width: auto; padding-top: 0; border-top: 0; gap: 0.25rem 1.
 /* Book page fits on one computer screen */
 .book-row p { margin: 0 0 1rem; }
 @media (min-width: 800px) {
-  .page-book .page { max-width: 54rem; }
+  .page-book .page { max-width: 57rem; }
   .page-book main.wrap { padding-top: 1.75rem; padding-bottom: 1.25rem; min-height: 0; }
   .page-book .page > h2 { margin-top: 1.4rem; }
   .page-book .cards { margin: 1rem 0 0.5rem; }
@@ -428,16 +428,20 @@ body:not(.page-home) > :not(main) { flex-shrink: 0; }
   .page-live .page > ul li + li { margin-top: 0.5rem; }
 }
 
-/* Book page on computers: compact centred cards (time, price, button) */
+/* Book page on computers: compact cards (time, price, button), lined up on the left */
 @media (min-width: 601px) {
-  .page-book .card { text-align: center; padding: 1rem 1rem 1.1rem; }
+  .page-book .card { padding: 1rem 0.95rem 1.1rem; }
   .page-book .card h4 { margin: 0; }
   .page-book .card .price { margin: 0.1rem 0 0.6rem; line-height: 1.25; }
-  .page-book .price:has(.price-note) { justify-content: center; flex-wrap: wrap; gap: 0.2rem 0.5rem; }
+  .page-book .price:has(.price-note) { flex-wrap: wrap; gap: 0.2rem 0.5rem; }
   .page-book .price-note { white-space: nowrap; }
-  .page-book .card p:last-child { margin: 0; display: flex; justify-content: center; }
+  .page-book .card p:last-child { margin: 0; display: flex; }
   .page-book .card .button { padding: 0.6rem 1.2rem; font-size: 0.9rem; }
   .page-book .page > p.meta { margin-bottom: 0.4rem; }
   .page-book .book-row { margin-bottom: 0.6rem; }
   .page-book .cards { margin-bottom: 0; }
 }
+
+/* Book page: the beginner label sits beside "30 minutes" (and drops under it if there is no room) */
+.page-book .card h4:has(.price-note) { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.45rem; }
+.page-book .card h4 .price-note { font-size: 0.7rem; padding: 0.15rem 0.45rem; letter-spacing: 0; }
