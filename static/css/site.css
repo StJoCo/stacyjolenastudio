@@ -422,16 +422,22 @@ body:not(.page-home) { display: flex; flex-direction: column; min-height: 100vh;
 body:not(.page-home) > main { flex: 1 0 auto; width: 100%; }
 body:not(.page-home) > :not(main) { flex-shrink: 0; }
 
-/* Live Accompaniment on computers: "Work With a Collaborative Pianist!" beside its two
-   points, so the whole page fits on one screen */
+/* Live Accompaniment: "Work With a Collaborative Pianist!" sits centred in the white space
+   between the navy box and the footer (it moves up under the box when the screen is short) */
+.page-live main.wrap { display: flex; flex-direction: column; padding-bottom: 0; }
+.page-live main.wrap > .page { flex: 1 0 auto; width: 100%; display: flex; flex-direction: column; }
+.page-live .band { margin-bottom: 0; }
+.page-live .live-more { margin: auto 0; padding: 2rem 0; }
+.page-live .live-more h2 { margin-top: 0; }
+.page-live .live-more > div > p:last-child, .page-live .live-more > ul { margin-bottom: 0; }
+.page-live .live-more > ul { margin-top: 1rem; }
+/* On computers, the text sits beside its two points */
 @media (min-width: 900px) {
-  .page-live .page { display: grid; grid-template-columns: 3fr 2fr; column-gap: 3rem; align-items: start; max-width: 70rem; }
-  .page-live .page > .band, .page-live .page > .band-cta { grid-column: 1 / -1; }
+  .page-live .page { max-width: 70rem; }
   .page-live .band { padding-top: 1.4rem; padding-bottom: 1.4rem; }
-  .page-live .page > h2 { grid-column: 1; grid-row: 3; margin-top: 0.25rem; }
-  .page-live .page > h2 + p { grid-column: 1; grid-row: 4; margin-bottom: 0; }
-  .page-live .page > ul { grid-column: 2; grid-row: 3 / span 2; align-self: center; margin: 0; }
-  .page-live .page > ul li + li { margin-top: 0.5rem; }
+  .page-live .live-more { display: grid; grid-template-columns: 3fr 2fr; column-gap: 3rem; align-items: center; }
+  .page-live .live-more > ul { margin: 0; }
+  .page-live .live-more > ul li + li { margin-top: 0.5rem; }
 }
 
 /* Book page on computers: compact cards (time, price, button), lined up on the left */
@@ -520,3 +526,13 @@ main .page p.currency-note { color: var(--grey); font-size: 0.78rem; letter-spac
 .page-book .page > p.currency-note { margin-bottom: 0; }
 .page-book .page > p.book-more { font-size: 1.6rem; font-weight: 600; line-height: 1.3; color: var(--navy); margin: 2.25rem 0 0; }
 @media (min-width: 601px) { .page-book .page > p.book-more { margin-top: 1.4rem; } }
+/* About the Studio fits one computer screen */
+@media (min-width: 800px) {
+  .page-studio .band { padding-top: 1.6rem; padding-bottom: 1.6rem; }
+  body.page-studio > .footer-cta { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+}
+@media (min-width: 800px) {
+  .page-studio .band h1 { margin-bottom: 0.6rem; }
+  .page-studio .band p { margin-bottom: 0.65rem; }
+  .page-studio .band p:last-child { margin-bottom: 0; }
+}
