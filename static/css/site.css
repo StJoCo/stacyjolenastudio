@@ -187,10 +187,10 @@ main.wrap { padding-top: 2.5rem; padding-bottom: 2rem; min-height: 60vh; }
 .page-contact main.wrap { padding-bottom: 4rem; }
 .footer-cta .pill {
   min-width: 12rem; text-align: center;
-  background: var(--dusty); color: #fff; text-decoration: none; text-transform: uppercase; letter-spacing: 0.08em;
-  font-size: 0.9rem; font-weight: 700; padding: 0.8rem 1.5rem; border-radius: 2rem; text-shadow: 0 1px 2px rgba(28, 35, 48, 0.35);
+  background: var(--navy); color: #fff; text-decoration: none; text-transform: uppercase; letter-spacing: 0.08em;
+  font-size: 0.9rem; font-weight: 700; padding: 0.8rem 1.5rem; border-radius: 2rem;
 }
-.footer-cta .pill:hover { background: #5a8985; }
+.footer-cta .pill:hover { background: #26334a; }
 
 /* Home */
 .hero { background: var(--tint); border-radius: 1rem; padding: 2.75rem 2.25rem 2.25rem; margin-bottom: 1rem; }
@@ -508,3 +508,7 @@ body:not(.page-home):not(.page-contact):has(> .footer-cta) > main .page > :last-
 body:not(.page-home) > .footer-cta { flex: 1 0 auto; align-items: center; align-content: center; padding-top: 1.75rem; padding-bottom: 1.75rem; }
 .page-studio .page > ul:last-child li:last-child { margin-bottom: 0; }
 @media (min-width: 601px) { .page-home .footer-cta { padding-bottom: 1.5rem; } }
+
+/* Coaching cards: same look as Book, without the booking button */
+.page-coaching .card { display: block; }
+.page-coaching .card .price { margin: 0.1rem 0 0; }
