@@ -512,3 +512,11 @@ body:not(.page-home) > .footer-cta { flex: 1 0 auto; align-items: center; align-
 /* Coaching cards: same look as Book, without the booking button */
 .page-coaching .card { display: block; }
 .page-coaching .card .price { margin: 0.1rem 0 0; }
+
+/* "Pricing is in Canadian Dollars." – small, in the lighter brand grey */
+main .page p.currency-note { color: var(--grey); font-size: 0.78rem; letter-spacing: 0.01em; }
+
+/* Book: the closing "Interested in…" line is set like the headings, with the same space above */
+.page-book .page > p.currency-note { margin-bottom: 0; }
+.page-book .page > p.book-more { font-size: 1.6rem; font-weight: 600; line-height: 1.3; color: var(--navy); margin: 2.25rem 0 0; }
+@media (min-width: 601px) { .page-book .page > p.book-more { margin-top: 1.4rem; } }
