@@ -122,7 +122,7 @@ html, body { overflow-x: clip; }
   margin: 0 calc(50% - 50vw) 2.5rem; padding: 3rem max(1.25rem, calc(50vw - 25rem));
   background: var(--navy); color: #eef1f6; text-align: center;
 }
-.band h1, .band h2 { color: #fff; margin-top: 0; padding-bottom: 0.6rem; border-bottom: 1px solid rgba(255,255,255,0.35); }
+.band h1, .band h2 { color: #fff; margin-top: 0; padding-bottom: 0.6rem; border-bottom: 1px solid var(--dusty); }
 .band a { color: var(--dusty-light); }
 .band p:last-child { margin-bottom: 0; }
 .page > .band:first-child { margin-top: -2.5rem; }
@@ -274,8 +274,8 @@ a.card p { margin: 0; color: var(--muted); }
   font-size: clamp(2.2rem, 10.5vw, 6.5rem); line-height: 1.05; text-shadow: 0 2px 18px rgba(0,0,0,0.35);
 }
 .hero-text .tagline { font-size: clamp(1.1rem, 2.6vw, 1.75rem); font-weight: 600; margin: 0 0 1.25rem; text-shadow: 0 1px 10px rgba(0,0,0,0.4); }
-.page .hero-text a.button { background: var(--dusty); color: var(--ink); border-radius: 2rem; padding: 0.7rem 1.6rem; margin: 0; }
-.page .hero-text a.button:hover { background: var(--dusty-light); }
+.page .hero-text a.button { background: var(--dusty); color: #fff; border-radius: 2rem; padding: 0.7rem 1.6rem; margin: 0; text-shadow: 0 1px 2px rgba(28, 35, 48, 0.35); }
+.page .hero-text a.button:hover { background: #5a8985; }
 .hero-slider .slider-prev, .hero-slider .slider-next, .hero-slider .slider-dots { z-index: 2; }
 .hero-slider .slider-prev, .hero-slider .slider-next { background: rgba(28,35,48,0.25); }
 @media (max-width: 600px) {
@@ -477,3 +477,13 @@ body:not(.page-home) > :not(main) { flex-shrink: 0; }
 @media (max-width: 600px) {
   .footer-cta .pill.pill-wide { flex: 0 1 auto; max-width: 100%; padding: 0.8rem 1.4rem; line-height: 1.35; }
 }
+
+/* Service pages: the button sits in the navy box under the blurb, dusty teal so it shows on navy */
+.band .band-button { text-align: center; margin: 1.5rem 0 0; }
+.band .band-button .pill {
+  display: inline-block; background: var(--dusty); color: #fff; text-decoration: none;
+  text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.9rem; font-weight: 700; line-height: 1.35;
+  padding: 0.8rem 1.6rem; border-radius: 2rem; text-shadow: 0 1px 2px rgba(28, 35, 48, 0.35);
+}
+.band .band-button .pill:hover { background: #5a8985; }
+@media (max-width: 600px) { .band .band-button .pill { font-size: 0.82rem; padding: 0.8rem 1.3rem; } }
