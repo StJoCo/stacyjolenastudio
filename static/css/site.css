@@ -187,10 +187,10 @@ main.wrap { padding-top: 2.5rem; padding-bottom: 2rem; min-height: 60vh; }
 .page-contact main.wrap { padding-bottom: 4rem; }
 .footer-cta .pill {
   min-width: 12rem; text-align: center;
-  background: var(--navy); color: #fff; text-decoration: none; text-transform: uppercase; letter-spacing: 0.08em;
-  font-size: 0.9rem; font-weight: 700; padding: 0.8rem 1.5rem; border-radius: 2rem;
+  background: var(--dusty); color: #fff; text-decoration: none; text-transform: uppercase; letter-spacing: 0.08em;
+  font-size: 0.9rem; font-weight: 700; padding: 0.8rem 1.5rem; border-radius: 2rem; text-shadow: 0 1px 2px rgba(28, 35, 48, 0.35);
 }
-.footer-cta .pill:hover { background: #26334a; }
+.footer-cta .pill:hover { background: #5a8985; }
 
 /* Home */
 .hero { background: var(--tint); border-radius: 1rem; padding: 2.75rem 2.25rem 2.25rem; margin-bottom: 1rem; }
@@ -327,9 +327,10 @@ body .footer-small { width: auto; padding-top: 0; border-top: 0; gap: 0.25rem 1.
   .page-studio .page > .band:first-child { margin-top: -1.75rem; }
   .page-studio .band h1 { margin-bottom: 1rem; }
   .page-studio .page > ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 2.5rem; margin-top: 0.75rem; }
-  .page-stacy .page { display: grid; grid-template-columns: 15rem 1fr; column-gap: 3.5rem; align-items: start; }
-  .page-stacy .page > * { grid-column: 2; }
-  .page-stacy .page > .portrait { grid-column: 1; grid-row: 1 / span 20; width: 15rem; height: 15rem; margin: 0.5rem 0 0; }
+  /* Photo on the right; the text curves around the circle */
+  .page-stacy .page { max-width: 62rem; }
+  .page-stacy .page > .portrait { float: right; width: 15rem; height: 15rem; margin: 0.25rem 0 0.5rem 1.5rem; shape-outside: circle(50%); shape-margin: 1.25rem; }
+  .page-stacy .page::after { content: ""; display: block; clear: both; }
   .page-stacy .page > p { margin: 0 0 0.85rem; }
   .page-studio .page > h2 { margin-top: 1.25rem; }
   .page-stacy .page > h1 { margin-top: 0; }
@@ -365,15 +366,15 @@ body .footer-small { width: auto; padding-top: 0; border-top: 0; gap: 0.25rem 1.
 
 /* Book page on phones: each coaching option is one compact row, price left, button right */
 @media (max-width: 600px) {
-  .page-book .cards { gap: 0.75rem; margin: 1rem 0; }
-  .page-book .card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 1rem; padding: 0.9rem 1.1rem; }
-  .page-book .card h4 { grid-column: 1; margin: 0; }
-  .page-book .card .price { grid-column: 1; margin: 0; }
-  .page-book .card p:last-child { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
-  .page-book .card .button { white-space: nowrap; padding: 0.6rem 1rem; font-size: 0.88rem; }
-  .page-book .card h4 { white-space: nowrap; }
-  .page-book .price:has(.price-note) { flex-wrap: wrap; gap: 0.2rem 0.5rem; }
-  .page-book .price-note { white-space: nowrap; }
+  .page-coaching .cards, .page-book .cards { gap: 0.75rem; margin: 1rem 0; }
+  .page-coaching .card, .page-book .card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 1rem; padding: 0.9rem 1.1rem; }
+  .page-coaching .card h4, .page-book .card h4 { grid-column: 1; margin: 0; }
+  .page-coaching .card .price, .page-book .card .price { grid-column: 1; margin: 0; }
+  .page-coaching .card p:last-child, .page-book .card p:last-child { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+  .page-coaching .card .button, .page-book .card .button { white-space: nowrap; padding: 0.6rem 1rem; font-size: 0.88rem; }
+  .page-coaching .card h4, .page-book .card h4 { white-space: nowrap; }
+  .page-coaching .price:has(.price-note), .page-book .price:has(.price-note) { flex-wrap: wrap; gap: 0.2rem 0.5rem; }
+  .page-coaching .price-note, .page-book .price-note { white-space: nowrap; }
 }
 @media (max-width: 360px) { .page-book .price-note { white-space: normal; } }
 
@@ -383,7 +384,7 @@ body .footer-small { width: auto; padding-top: 0; border-top: 0; gap: 0.25rem 1.
   .page-book .page { max-width: 57rem; }
   .page-book main.wrap { padding-top: 1.75rem; padding-bottom: 1.25rem; min-height: 0; }
   .page-book .page > h2 { margin-top: 1.4rem; }
-  .page-book .cards { margin: 1rem 0 0.5rem; }
+  .page-coaching .cards, .page-book .cards { margin: 1rem 0 0.5rem; }
   .book-row p:first-child { margin: 0 0 0.6rem; }
   .book-row p:last-child { margin: 0; }
 }
@@ -435,26 +436,26 @@ body:not(.page-home) > :not(main) { flex-shrink: 0; }
 
 /* Book page on computers: compact cards (time, price, button), lined up on the left */
 @media (min-width: 601px) {
-  .page-book .card { padding: 1rem 0.95rem 1.1rem; }
-  .page-book .card h4 { margin: 0; }
-  .page-book .card .price { margin: 0.1rem 0 0.6rem; line-height: 1.25; }
-  .page-book .price:has(.price-note) { flex-wrap: wrap; gap: 0.2rem 0.5rem; }
-  .page-book .price-note { white-space: nowrap; }
-  .page-book .card p:last-child { margin: 0; display: flex; }
-  .page-book .card .button { padding: 0.6rem 1.2rem; font-size: 0.9rem; }
+  .page-coaching .card, .page-book .card { padding: 1rem 0.95rem 1.1rem; }
+  .page-coaching .card h4, .page-book .card h4 { margin: 0; }
+  .page-coaching .card .price, .page-book .card .price { margin: 0.1rem 0 0.6rem; line-height: 1.25; }
+  .page-coaching .price:has(.price-note), .page-book .price:has(.price-note) { flex-wrap: wrap; gap: 0.2rem 0.5rem; }
+  .page-coaching .price-note, .page-book .price-note { white-space: nowrap; }
+  .page-coaching .card p:last-child, .page-book .card p:last-child { margin: 0; display: flex; }
+  .page-coaching .card .button, .page-book .card .button { padding: 0.6rem 1.2rem; font-size: 0.9rem; }
   .page-book .page > p.meta { margin-bottom: 0.25rem; }
   .page-book .book-row { margin-bottom: 0.6rem; }
-  .page-book .cards { margin-bottom: 0; }
+  .page-coaching .cards, .page-book .cards { margin-bottom: 0; }
   .page-book .book-row .button { padding: 0.6rem 1.2rem; font-size: 0.9rem; }
   .page-book .page > :last-child { margin-bottom: 0; }
   .page-book .page > h1 { margin-bottom: 0.5rem; }
   .page-book .page > h2 + p { margin-bottom: 0.6rem; }
-  .page-book .cards { margin-top: 0.75rem; }
+  .page-coaching .cards, .page-book .cards { margin-top: 0.75rem; }
 }
 
 /* Book page: the beginner label sits beside "30 minutes" (and drops under it if there is no room) */
-.page-book .card h4:has(.price-note) { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.45rem; }
-.page-book .card h4 .price-note { font-size: 0.7rem; padding: 0.15rem 0.45rem; letter-spacing: 0; }
+.page-coaching .card h4:has(.price-note), .page-book .card h4:has(.price-note) { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.45rem; }
+.page-coaching .card h4 .price-note, .page-book .card h4 .price-note { font-size: 0.7rem; padding: 0.15rem 0.45rem; letter-spacing: 0; }
 
 /* Contact page: drawn map of the general area (no pin), beside the details on computers */
 .area-map { margin: 0 0 1.5rem; }
@@ -487,3 +488,23 @@ body:not(.page-home) > :not(main) { flex-shrink: 0; }
 }
 .band .band-button .pill:hover { background: #5a8985; }
 @media (max-width: 600px) { .band .band-button .pill { font-size: 0.82rem; padding: 0.8rem 1.3rem; } }
+
+/* Lessons: contract sample shown as a centred document icon, like the old site */
+.doc-link { text-align: center; margin: 1.5rem 0 0; }
+.doc-link a { display: inline-flex; flex-direction: column; align-items: center; gap: 0.45rem; color: var(--navy); text-decoration: none; padding: 0.6rem 1rem; border-radius: 0.6rem; transition: background 0.15s; }
+.doc-link a:hover, .doc-link a:focus-visible { background: rgba(107, 158, 154, 0.12); }
+.doc-link a:hover span { text-decoration: underline; text-decoration-color: var(--dusty); text-underline-offset: 0.2em; }
+.doc-link svg { display: block; }
+.doc-link span { font-weight: 600; }
+.doc-link small { font-size: 0.75rem; letter-spacing: 0.12em; color: var(--teal); font-weight: 700; }
+
+/* Text links stay on one line: the whole link moves down instead of splitting */
+main p a:not(.button):not(.pill), main li a:not(.button):not(.pill), main dd a, .site-footer a { white-space: nowrap; }
+.doc-link a { white-space: normal; }
+
+/* Contact us / Testimonials buttons sit centred in the space between the content and the footer */
+body:not(.page-home):not(.page-contact):has(> .footer-cta) > main { flex: 0 0 auto; min-height: 0; padding-bottom: 0; }
+body:not(.page-home):not(.page-contact):has(> .footer-cta) > main .page > :last-child { margin-bottom: 0; }
+body:not(.page-home) > .footer-cta { flex: 1 0 auto; align-items: center; align-content: center; padding-top: 1.75rem; padding-bottom: 1.75rem; }
+.page-studio .page > ul:last-child li:last-child { margin-bottom: 0; }
+@media (min-width: 601px) { .page-home .footer-cta { padding-bottom: 1.5rem; } }
