@@ -358,8 +358,8 @@ body .footer-small { width: auto; padding-top: 0; border-top: 0; gap: 0.25rem 1.
 .quote-more { background: none; border: 0; padding: 0; margin: 0.25rem 0 0; color: var(--teal); font: inherit; font-weight: 600; font-size: 0.9rem; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
 @media (max-width: 600px) { .slider.feature-slider { padding: 0.75rem 0 2.75rem; } }
 
-/* Book page on phones and computers: each coaching option is one compact row, price left, button right */
-@media (max-width: 600px), (min-width: 900px) {
+/* Book page on phones: each coaching option is one compact row, price left, button right */
+@media (max-width: 600px) {
   .page-book .cards { gap: 0.75rem; margin: 1rem 0; }
   .page-book .card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 1rem; padding: 0.9rem 1.1rem; }
   .page-book .card h4 { grid-column: 1; margin: 0; }
@@ -375,9 +375,9 @@ body .footer-small { width: auto; padding-top: 0; border-top: 0; gap: 0.25rem 1.
 /* Book page fits on one computer screen */
 .book-row p { margin: 0 0 1rem; }
 @media (min-width: 800px) {
-  .page-book .page { max-width: 64rem; }
+  .page-book .page { max-width: 54rem; }
   .page-book main.wrap { padding-top: 1.75rem; padding-bottom: 1.25rem; min-height: 0; }
-  .page-book .page > h2 { margin-top: 1.75rem; }
+  .page-book .page > h2 { margin-top: 1.4rem; }
   .page-book .cards { margin: 1rem 0 0.5rem; }
   .book-row { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1rem; }
   .book-row p { margin: 0; }
@@ -426,4 +426,18 @@ body:not(.page-home) > :not(main) { flex-shrink: 0; }
   .page-live .page > h2 + p { grid-column: 1; grid-row: 4; margin-bottom: 0; }
   .page-live .page > ul { grid-column: 2; grid-row: 3 / span 2; align-self: center; margin: 0; }
   .page-live .page > ul li + li { margin-top: 0.5rem; }
+}
+
+/* Book page on computers: compact centred cards (time, price, button) */
+@media (min-width: 601px) {
+  .page-book .card { text-align: center; padding: 1rem 1rem 1.1rem; }
+  .page-book .card h4 { margin: 0; }
+  .page-book .card .price { margin: 0.1rem 0 0.6rem; line-height: 1.25; }
+  .page-book .price:has(.price-note) { justify-content: center; flex-wrap: wrap; gap: 0.2rem 0.5rem; }
+  .page-book .price-note { white-space: nowrap; }
+  .page-book .card p:last-child { margin: 0; display: flex; justify-content: center; }
+  .page-book .card .button { padding: 0.6rem 1.2rem; font-size: 0.9rem; }
+  .page-book .page > p.meta { margin-bottom: 0.4rem; }
+  .page-book .book-row { margin-bottom: 0.6rem; }
+  .page-book .cards { margin-bottom: 0; }
 }
